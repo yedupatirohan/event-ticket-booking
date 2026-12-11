@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+﻿import { useCallback, useEffect, useState } from 'react'
 
 import { api, errorMessage } from '../services/api'
+import { formatPrice } from '../utils/formatPrice'
 
 const EMPTY_FILTERS = {
   name: '', venue: '', category: '',
@@ -43,7 +44,7 @@ function EventCard({ event, onBooked }) {
       <p className="text-sm text-slate-600">
         {new Date(event.starts_at).toLocaleString()}
       </p>
-      <p className="font-medium text-indigo-700">Rs. {Number(event.price).toFixed(2)}</p>
+      <p className="font-medium text-indigo-700">{formatPrice(event.price)}</p>
       <p className="text-sm text-slate-600">{event.available_seats} seats left</p>
 
       <div className="flex items-center gap-2">
