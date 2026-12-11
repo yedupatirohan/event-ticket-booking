@@ -87,7 +87,7 @@ describe('AdminPage', () => {
       price: '500',
       total_seats: 50,
     })
-    expect(await screen.findByText(/event created/i)).BeInTheDocument()
+    expect(await screen.findByText(/event created/i)).toBeInTheDocument()
     expect(screen.getByText('New Gig')).toBeInTheDocument()
   })
 
