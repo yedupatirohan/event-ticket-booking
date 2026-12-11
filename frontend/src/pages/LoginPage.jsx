@@ -1,7 +1,10 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../context/AuthContext'
+
+const input =
+  'mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -33,16 +36,23 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-indigo-100 px-4">
+      <div className="mb-6 text-center">
+        <p className="text-3xl font-bold tracking-tight text-slate-900">
+          <span className="text-indigo-600">Ticket</span>Hub
+        </p>
+        <p className="mt-1 text-sm text-slate-500">Book tickets to the events you love.</p>
+      </div>
+
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="w-full max-w-sm bg-white rounded-xl shadow p-6 space-y-4"
+        className="w-full max-w-sm space-y-4 rounded-2xl border border-slate-200 bg-white p-8 shadow-lg"
       >
         <h1 className="text-2xl font-bold text-slate-800">Log in</h1>
 
         {serverError && (
-          <p role="alert" className="rounded bg-red-50 text-red-700 px-3 py-2 text-sm">
+          <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
             {serverError}
           </p>
         )}
@@ -56,9 +66,9 @@ export default function LoginPage() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+            className={input}
           />
-          {errors.email && <p className="text-sm text-red-600 mt-1">{errors.email}</p>}
+          {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
         </div>
 
         <div>
@@ -70,22 +80,22 @@ export default function LoginPage() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+            className={input}
           />
-          {errors.password && <p className="text-sm text-red-600 mt-1">{errors.password}</p>}
+          {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded bg-indigo-600 text-white py-2 font-medium hover:bg-indigo-700 disabled:opacity-60"
+          className="w-full rounded-md bg-indigo-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-60"
         >
           {submitting ? 'Logging in...' : 'Log in'}
         </button>
 
-        <p className="text-sm text-slate-600 text-center">
+        <p className="text-center text-sm text-slate-600">
           No account?{' '}
-          <Link to="/register" className="text-indigo-600 hover:underline">
+          <Link to="/register" className="font-medium text-indigo-600 hover:underline">
             Register
           </Link>
         </p>
