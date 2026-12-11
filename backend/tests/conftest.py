@@ -18,3 +18,22 @@ def db_session():
         session.close()
         Base.metadata.drop_all(engine)
         engine.dispose()
+
+
+@pytest.fixture()
+def client(db_session):
+    """A test client whose app uses the TEST database session."""
+    # Imported here so tests that don't need the API still run.
+    from fastapi.testclient import TestClient
+
+    from app.dependencies.database import get_db
+    from app.main import app
+
+    def override_get_db():
+        yield db_session
+
+    # Replace the real database dependency with the test one.
+    app.dependency_overrides[get_db] = override_get_db
+    with TestClient(app) as test_client:
+        yield test_client
+    app.dependency_overrides.clear()
