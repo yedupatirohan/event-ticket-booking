@@ -1,8 +1,9 @@
-import { Route, Routes } from 'react-router-dom'
+﻿import { Route, Routes } from 'react-router-dom'
 
 import Layout from './components/Layout'
 import EventsPage from './pages/EventsPage'
 import LoginPage from './pages/LoginPage'
+import MyBookingsPage from './pages/MyBookingsPage'
 import Placeholder from './pages/Placeholder'
 import RegisterPage from './pages/RegisterPage'
 import ProtectedRoute from './routes/ProtectedRoute'
@@ -19,7 +20,7 @@ export default function App() {
         />
         <Route
           path="/bookings"
-          element={<ProtectedRoute><Placeholder title="My Bookings" /></ProtectedRoute>}
+          element={<ProtectedRoute><MyBookingsPage /></ProtectedRoute>}
         />
         <Route
           path="/admin"
