@@ -8,6 +8,15 @@ const EMPTY_FILTERS = {
   min_price: '', max_price: '', date_from: '', date_to: '',
 }
 
+const inputClass =
+  'mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200'
+
+function seatsClass(available) {
+  if (available === 0) return 'bg-red-100 text-red-700'
+  if (available <= 10) return 'bg-amber-100 text-amber-800'
+  return 'bg-green-100 text-green-700'
+}
+
 function EventCard({ event, onBooked }) {
   const [tickets, setTickets] = useState(1)
   const [busy, setBusy] = useState(false)
@@ -36,18 +45,28 @@ function EventCard({ event, onBooked }) {
   }
 
   return (
-    <div data-testid="event-card" className="bg-white rounded-xl shadow p-4 space-y-2">
-      <h2 className="text-lg font-semibold text-slate-800">{event.name}</h2>
-      <p className="text-sm text-slate-600">
-        {event.venue} &middot; <span className="capitalize">{event.category}</span>
-      </p>
-      <p className="text-sm text-slate-600">
-        {new Date(event.starts_at).toLocaleString()}
-      </p>
-      <p className="font-medium text-indigo-700">{formatPrice(event.price)}</p>
-      <p className="text-sm text-slate-600">{event.available_seats} seats left</p>
+    <div
+      data-testid="event-card"
+      className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+    >
+      <div className="flex items-start justify-between gap-2">
+        <h2 className="text-lg font-semibold leading-tight text-slate-800">{event.name}</h2>
+        <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium capitalize text-indigo-700">
+          {event.category}
+        </span>
+      </div>
 
-      <div className="flex items-center gap-2">
+      <p className="text-sm text-slate-600">{event.venue}</p>
+      <p className="text-sm text-slate-500">{new Date(event.starts_at).toLocaleString()}</p>
+
+      <div className="flex items-center justify-between">
+        <p className="text-xl font-bold text-indigo-700">{formatPrice(event.price)}</p>
+        <p className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${seatsClass(event.available_seats)}`}>
+          {event.available_seats} seats left
+        </p>
+      </div>
+
+      <div className="mt-auto flex items-center gap-2 border-t border-slate-100 pt-3">
         <label htmlFor={`tickets-${event.id}`} className="text-sm text-slate-700">
           Tickets
         </label>
@@ -57,12 +76,12 @@ function EventCard({ event, onBooked }) {
           min="1"
           value={tickets}
           onChange={(e) => setTickets(e.target.value)}
-          className="w-20 rounded border border-slate-300 px-2 py-1"
+          className="w-20 rounded-md border border-slate-300 px-2 py-1 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
         />
         <button
           onClick={handleBook}
           disabled={disabled}
-          className="rounded bg-indigo-600 text-white px-3 py-1 hover:bg-indigo-700 disabled:bg-slate-300 disabled:text-slate-500"
+          className="ml-auto rounded-md bg-indigo-600 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
         >
           {label}
         </button>
@@ -71,7 +90,9 @@ function EventCard({ event, onBooked }) {
       {message && (
         <p
           role={message.ok ? 'status' : 'alert'}
-          className={`text-sm ${message.ok ? 'text-green-700' : 'text-red-700'}`}
+          className={`rounded-md px-3 py-2 text-sm ${
+            message.ok ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'
+          }`}
         >
           {message.text}
         </p>
@@ -137,7 +158,7 @@ export default function EventsPage() {
           type={type}
           value={filters[key]}
           onChange={(e) => setFilters({ ...filters, [key]: e.target.value })}
-          className="mt-1 w-full rounded border border-slate-300 px-2 py-1"
+          className={inputClass}
         />
       </div>
     )
@@ -145,11 +166,14 @@ export default function EventsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-slate-800">Upcoming events</h1>
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-800">Upcoming events</h1>
+        <p className="mt-1 text-sm text-slate-500">Find an event and book your tickets.</p>
+      </div>
 
       <form
         onSubmit={handleSearch}
-        className="bg-white rounded-xl shadow p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4"
       >
         {field('name', 'Name')}
         {field('venue', 'Venue')}
@@ -161,14 +185,14 @@ export default function EventsPage() {
         <div className="flex items-end gap-2">
           <button
             type="submit"
-            className="rounded bg-indigo-600 text-white px-4 py-1.5 hover:bg-indigo-700"
+            className="rounded-md bg-indigo-600 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
           >
             Search
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="rounded border border-slate-300 px-4 py-1.5 text-slate-700"
+            className="rounded-md border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
           >
             Reset
           </button>
@@ -177,15 +201,17 @@ export default function EventsPage() {
 
       {loading && <p className="text-slate-600">Loading...</p>}
       {error && (
-        <p role="alert" className="rounded bg-red-50 text-red-700 px-3 py-2">
+        <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-red-700">
           {error}
         </p>
       )}
       {!loading && !error && events.length === 0 && (
-        <p className="text-slate-600">No events found.</p>
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-600">
+          No events found.
+        </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {events.map((event) => (
           <EventCard key={event.id} event={event} onBooked={handleBooked} />
         ))}
