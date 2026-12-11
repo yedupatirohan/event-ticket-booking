@@ -1,8 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 
 import { api, errorMessage } from '../services/api'
-
-const RUPEE = '\u20B9'
+import { formatPrice } from '../utils/formatPrice'
 
 const EMPTY_FORM = {
   event_code: '',
@@ -234,8 +233,7 @@ export default function AdminPage() {
               {event.event_code} - {event.venue} - {event.category}
             </p>
             <p className="text-sm text-gray-600">
-              {new Date(event.starts_at).toLocaleString()} - {RUPEE}
-              {event.price}
+              {new Date(event.starts_at).toLocaleString()} - {formatPrice(event.price)}
             </p>
             <p className="text-sm">{`${event.available_seats} of ${event.total_seats} seats available`}</p>
 

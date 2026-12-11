@@ -1,8 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 
 import { api, errorMessage } from '../services/api'
-
-const RUPEE = '\u20B9'
+import { formatPrice } from '../utils/formatPrice'
 
 function hasStarted(event) {
   return new Date(event.starts_at) <= new Date()
@@ -102,12 +101,10 @@ export default function MyBookingsPage() {
                 Event date: {new Date(event.starts_at).toLocaleString()}
               </p>
               <p className="mt-2 text-sm">
-                {booking.ticket_quantity} ticket(s) at {RUPEE}
-                {booking.price_per_ticket_at_booking} each
+                {booking.ticket_quantity} ticket(s) at {formatPrice(booking.price_per_ticket_at_booking)} each
               </p>
               <p className="font-medium">
-                Total paid: {RUPEE}
-                {booking.total_amount}
+                Total paid: {formatPrice(booking.total_amount)}
               </p>
               <p className="text-xs text-gray-500">
                 Booked on {new Date(booking.booking_timestamp).toLocaleString()}
