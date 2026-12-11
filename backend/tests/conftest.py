@@ -37,3 +37,17 @@ def client(db_session):
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+
+@pytest.fixture()
+def admin_headers(db_session):
+    from tests.helpers import auth_header, create_user
+
+    return auth_header(create_user(db_session, "admin@example.com", role="admin"))
+
+
+@pytest.fixture()
+def user_headers(db_session):
+    from tests.helpers import auth_header, create_user
+
+    return auth_header(create_user(db_session, "user@example.com"))
