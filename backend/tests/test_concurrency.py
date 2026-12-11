@@ -1,7 +1,9 @@
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
+from sqlalchemy import event
 
 from app.core.config import get_settings
 from app.database.session import Base, create_db_engine, create_session_factory
@@ -21,6 +23,12 @@ def concurrency_setup():
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     factory = create_session_factory(engine)
+
+    @event.listens_for(engine, "after_cursor_execute")
+    def widen_the_race_window(conn, cursor, statement, parameters, context, executemany):
+        # Pause after reading an event row, so unlocked threads overlap.
+        if statement.lstrip().upper().startswith("SELECT") and "FROM events" in statement:
+            time.sleep(0.05)
 
     with factory() as setup_session:
         event_id = create_event(setup_session, seats=SEATS).id
