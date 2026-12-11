@@ -74,3 +74,16 @@ def delete_event(db: Session, event_id: int) -> None:
         raise EventHasBookingsError(event_id)
     db.delete(event)
     db.commit()
+
+
+def add_seats(db: Session, event_id: int, seats: int) -> Event:
+    """Increase total and available seats together, under a row lock."""
+    # FOR UPDATE locks this event row until we commit, so two admins adding
+    # seats at the same moment cannot overwrite each other's change.
+    event = db.scalar(select(Event).where(Event.id == event_id).with_for_update())
+    if event is None:
+        raise EventNotFoundError(event_id)
+    event.total_seats += seats
+    event.available_seats += seats
+    db.commit()
+    return event
