@@ -2,6 +2,7 @@
 
 import { api, errorMessage } from '../services/api'
 import { formatPrice } from '../utils/formatPrice'
+import PageHero from '../components/PageHero'
 
 function hasStarted(event) {
   return new Date(event.starts_at) <= new Date()
@@ -52,8 +53,8 @@ export default function MyBookingsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-800">My Bookings</h1>
-        <p className="mt-1 text-sm text-slate-500">Your tickets and what you paid for them.</p>
+        <PageHero eyebrow="Your tickets" title="My Bookings" subtitle="Everything you have booked, in one place." />
+        
       </div>
 
       {loading && <p className="text-slate-600">Loading your bookings...</p>}

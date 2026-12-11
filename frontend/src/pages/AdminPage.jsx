@@ -2,6 +2,7 @@
 
 import { api, errorMessage } from '../services/api'
 import { formatPrice } from '../utils/formatPrice'
+import PageHero from '../components/PageHero'
 
 const EMPTY_FORM = {
   event_code: '',
@@ -152,8 +153,8 @@ export default function AdminPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-800">Admin dashboard</h1>
-        <p className="mt-1 text-sm text-slate-500">Create, edit and manage events and their seats.</p>
+        <PageHero eyebrow="Control panel" title="Admin dashboard" subtitle="Create, edit and manage events and their seats." />
+        
       </div>
 
       {notice && (
