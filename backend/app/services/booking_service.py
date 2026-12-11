@@ -59,3 +59,42 @@ def list_user_bookings(db: Session, user_id: int) -> list[Booking]:
         .order_by(Booking.booking_timestamp.desc(), Booking.id.desc())
     )
     return list(db.scalars(query))
+
+
+class BookingNotFoundError(Exception):
+    pass
+
+
+class BookingAlreadyCancelledError(Exception):
+    pass
+
+
+def cancel_booking(db: Session, user_id: int, booking_id: int) -> Booking:
+    """Cancel the caller's own booking and give its seats back, atomically."""
+    booking = db.get(Booking, booking_id)
+    # Someone else's booking looks exactly like a missing one (no information leak).
+    if booking is None or booking.user_id != user_id:
+        db.rollback()
+        raise BookingNotFoundError(booking_id)
+
+    # Lock the event row first (same lock order as booking), then re-read the
+    # booking so a concurrent cancel cannot restore the seats twice.
+    event = db.scalar(
+        select(Event)
+        .where(Event.id == booking.event_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    db.refresh(booking)
+
+    if booking.status == "cancelled":
+        db.rollback()
+        raise BookingAlreadyCancelledError(booking_id)
+    if event.starts_at <= datetime.now(timezone.utc):
+        db.rollback()
+        raise EventAlreadyStartedError(booking.event_id)
+
+    booking.status = "cancelled"
+    event.available_seats += booking.ticket_quantity
+    db.commit()
+    return booking
