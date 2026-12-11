@@ -167,8 +167,16 @@ export default function EventsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-800">Upcoming events</h1>
-        <p className="mt-1 text-sm text-slate-500">Find an event and book your tickets.</p>
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-900 to-violet-800 px-8 py-10 text-white shadow-lg">
+          <div aria-hidden="true" className="absolute -right-10 -top-10 h-56 w-56 rounded-full bg-fuchsia-500/30 blur-3xl" />
+          <div aria-hidden="true" className="absolute -bottom-16 left-1/3 h-56 w-56 rounded-full bg-indigo-400/30 blur-3xl" />
+          <div className="relative">
+            <p className="mb-2 text-sm font-medium uppercase tracking-widest text-indigo-200">Live events</p>
+            <h1 className="text-4xl font-extrabold tracking-tight">Upcoming events</h1>
+            <p className="mt-2 max-w-xl text-indigo-100">Find an event, pick your seats and book in seconds.</p>
+          </div>
+        </div>
+        
       </div>
 
       <form
