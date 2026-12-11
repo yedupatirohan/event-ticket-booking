@@ -1,10 +1,10 @@
 ﻿import { Route, Routes } from 'react-router-dom'
 
 import Layout from './components/Layout'
+import AdminPage from './pages/AdminPage'
 import EventsPage from './pages/EventsPage'
 import LoginPage from './pages/LoginPage'
 import MyBookingsPage from './pages/MyBookingsPage'
-import Placeholder from './pages/Placeholder'
 import RegisterPage from './pages/RegisterPage'
 import ProtectedRoute from './routes/ProtectedRoute'
 
@@ -24,7 +24,7 @@ export default function App() {
         />
         <Route
           path="/admin"
-          element={<ProtectedRoute adminOnly><Placeholder title="Admin" /></ProtectedRoute>}
+          element={<ProtectedRoute adminOnly><AdminPage /></ProtectedRoute>}
         />
       </Route>
     </Routes>
