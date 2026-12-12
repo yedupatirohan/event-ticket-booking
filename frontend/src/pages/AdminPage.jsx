@@ -125,6 +125,7 @@ export default function AdminPage() {
   }
 
   async function handleDelete(eventId) {
+    const target = events.find((ev) => ev.id === eventId)
     setNotice(null)
     try {
       await api.delete(`/api/events/${eventId}`)
@@ -132,7 +133,13 @@ export default function AdminPage() {
       if (editingId === eventId) resetForm()
       setNotice({ type: 'success', text: 'Event deleted' })
     } catch (err) {
-      setNotice({ type: 'error', text: errorMessage(err) })
+      const hasBookings = err?.response?.status === 409 && target
+      setNotice({
+        type: 'error',
+        text: hasBookings
+          ? `Cannot delete "${target.name}" because it has bookings`
+          : errorMessage(err),
+      })
     }
   }
 
