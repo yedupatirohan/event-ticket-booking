@@ -204,6 +204,7 @@ Honest exceptions:
 ## Tools used
 
 - Claude (Anthropic) was used as a coding mentor and pair programmer across several chat sessions. The full, unedited chat history is in the `prompts/` folder.
+- Note: every commit carries the trailer Co-authored-by: Claude <AI@users.noreply.github.com>. GitHub links that email to an unrelated account named "ai", so it appears in the Contributors list. It is not a person who worked on this project.
 - No other AI tools were used.
 
 ## How I used it
