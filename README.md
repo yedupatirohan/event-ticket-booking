@@ -204,7 +204,7 @@ Honest exceptions:
 ## Tools used
 
 - Claude (Anthropic) was used as a coding mentor and pair programmer across several chat sessions. The full, unedited chat history is in the `prompts/` folder.
-- Note: every commit carries the trailer Co-authored-by: Claude <AI@users.noreply.github.com>. GitHub links that email to an unrelated account named "ai", so it appears in the Contributors list. It is not a person who worked on this project.
+- Note: every commit carries the trailer Co-authored-by: Claude <AI@users.noreply.github.com>, the format required by the assessment. GitHub links that email to an unrelated account named "ai", so it appears in the Contributors list. It is not a person who worked on this project.
 - No other AI tools were used.
 
 ## How I used it
@@ -230,3 +230,10 @@ I worked in small steps. Claude proposed one step at a time (a failing test, the
 - A PowerShell commit command Claude gave failed to parse because of an escaped quote and angle brackets. Nothing was committed, and the command was rewritten with single quotes.
 - A README command Claude gave was cut off by a code fence inside the chat message, so only half of it could be copied. It was rerun in full.
 - Claude repeatedly predicted test results before they were run. I pasted the real outputs, and only those are in this README.
+
+## Reflection on how AI affected my workflow
+
+- AI made me faster at the repetitive parts: first drafts of tests, components and commit commands. Working one small step at a time kept each change easy to check.
+- It did not remove the need to verify. Claude was wrong several times (see "Mistakes found"), and the real test runs and the git history caught those errors, not the AI.
+- Reading failing test output myself taught me more than copying code would have. The concurrency test failing without the row lock made the reason for locking clear.
+- I would use AI the same way again, with one change: check the repository state before trusting any plan, instead of relying on notes that may be out of date.
